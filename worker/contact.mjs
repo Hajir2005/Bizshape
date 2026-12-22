@@ -6,6 +6,14 @@ const EMAIL = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@([a-z0-9-]+\.)+[a-z0-9-]{2,}$
 
 const fail = (status, error, field) => Response.json({ error, field }, { status });
 
+// An IPv6 visitor owns a whole /64, so only the first four groups count.
+function visitorKey(ip) {
+  if (!ip.includes(":")) return ip;
+  const [head, tail] = ip.split("::").map((part) => (part ? part.split(":") : []));
+  const groups = tail ? [...head, ...Array(8 - head.length - tail.length).fill("0"), ...tail] : head;
+  return groups.slice(0, 4).join(":");
+}
+
 // The limits match the maxlength attributes in index.html.
 function badField({ name, email, company, service, message }) {
   const line = (value, max) => value.length <= max && !/[\x00-\x1f\x7f]/.test(value);
@@ -22,8 +30,7 @@ export default {
     // JSON only: another site's page cannot post it here without a CORS preflight, which gets a 405.
     if (!request.headers.get("content-type")?.startsWith("application/json")) return fail(415, "Send JSON.");
 
-    // An IPv6 visitor owns a whole /64, so only its first four groups count.
-    const key = (request.headers.get("cf-connecting-ip") ?? "unknown").split(":").slice(0, 4).join(":");
+    const key = visitorKey(request.headers.get("cf-connecting-ip") ?? "unknown");
     if (!(await env.CONTACT_LIMIT.limit({ key })).success) {
       return fail(429, "Too many messages. Please wait a minute and try again.");
     }

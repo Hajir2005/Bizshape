@@ -1215,19 +1215,21 @@
       btn.disabled = true;
       status.className = 'form-status';
       status.textContent = 'Sending…';
+      const values = () => JSON.stringify(Object.fromEntries(new FormData(form)));
+      const sent = values();
       let error = "We couldn't confirm that your message was sent. Your text is still here: please try again, or email hello@bizshape.com.";
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          body: sent,
           signal: AbortSignal.timeout(20000),
         });
         const reply = await res.json();
         if (res.ok && reply.ok) error = '';
         else if (res.status < 500 && reply.error) error = reply.error;
       } catch { /* offline, timed out or not JSON: keep the error above */ }
-      if (!error) form.reset();
+      if (!error && values() === sent) form.reset(); // keep anything typed while sending
       status.className = error ? 'form-status is-error' : 'form-status';
       status.textContent = error || "Thanks — we'll be in touch ✓";
       btn.disabled = false;

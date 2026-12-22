@@ -114,14 +114,29 @@ test("a missing destination secret is an error, not a silent success", async (t)
   assert.equal(sent.length, 0);
 });
 
+test("IPv6 visitors are limited by their /64, compressed or not", async () => {
+  const { env, keys } = setup();
+  for (const ip of ["2001:db8::a:1:1:1", "2001:db8::b:1:1:1", "2001:db8:0:0:9:9:9:9", "2001:db8:0:1::1"]) {
+    await call(env, valid, { headers: { "content-type": "application/json", "cf-connecting-ip": ip } });
+  }
+  assert.deepEqual(keys, ["2001:db8:0:0", "2001:db8:0:0", "2001:db8:0:0", "2001:db8:0:1"]);
+});
+
 // ── The form's own script, taken from the page ──
-function page(fetch) {
+test("the form on the page is wired to its script and announces its status", () => {
+  const form = html.match(/<form [\s\S]*?<\/form>/)[0];
+  assert.match(form, /^<form [^>]*method="post" onsubmit="handleSubmit\(event\)">/);
+  assert.match(form, /<p class="form-status" role="status"><\/p>/);
+  for (const name of Object.keys(valid)) assert.ok(form.includes(`name="${name}"`), name);
+});
+
+function page(fetch, values = { ...valid }) {
   const source = html.match(/async function handleSubmit\(e\) \{[\s\S]*?\n    \}/)?.[0];
   assert.ok(source, "handleSubmit not found in index.html");
   const button = { disabled: false };
   const status = { textContent: "", className: "" };
   const form = { resets: 0, reset() { this.resets++; }, querySelector: (s) => (s === "button[type=\"submit\"]" ? button : status) };
-  class FormData { *[Symbol.iterator]() { yield* Object.entries(valid); } }
+  class FormData { *[Symbol.iterator]() { yield* Object.entries(values); } }
   const handleSubmit = new Function("fetch", "FormData", `${source}; return handleSubmit;`)(fetch, FormData);
   return { form, button, status, submit: () => handleSubmit({ preventDefault() {}, target: form }) };
 }
@@ -144,6 +159,14 @@ test("the form thanks the visitor and clears only after the server confirms", as
   assert.match(p.status.textContent, /thanks/i);
   assert.equal(p.form.resets, 1);
   assert.equal(p.button.disabled, false);
+});
+
+test("text typed while the message is sending is not cleared", async () => {
+  const values = { ...valid };
+  const p = page(async () => { values.message += " and more"; return new Response('{"ok":true}'); }, values);
+  await p.submit();
+  assert.match(p.status.textContent, /thanks/i);
+  assert.equal(p.form.resets, 0);
 });
 
 for (const [label, fetch, expected] of [

@@ -1,0 +1,14 @@
+// Secret: CONTACT_TO, the inbox that receives the form (npx wrangler secret put CONTACT_TO --cwd worker).
+{
+  "name": "bizshape-contact",
+  "main": "contact.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.bizshape.com/api/contact", "zone_name": "bizshape.com" }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["website@bizshape.com"] }],
+  // Per visitor IP. namespace_id is any number unique in the Cloudflare account.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "5101", "simple": { "limit": 5, "period": 60 } }],
+  "secrets": { "required": ["CONTACT_TO"] },
+  "observability": { "enabled": true }
+}

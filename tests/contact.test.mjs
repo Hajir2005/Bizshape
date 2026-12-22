@@ -131,7 +131,7 @@ test("the form on the page is wired to its script and announces its status", () 
 });
 
 function page(fetch, values = { ...valid }) {
-  const source = html.match(/async function handleSubmit\(e\) \{[\s\S]*?\n    \}/)?.[0];
+  const source = html.match(/async function handleSubmit\(e\) \{[\s\S]*?\n {4}\}/)?.[0];
   assert.ok(source, "handleSubmit not found in index.html");
   const button = { disabled: false };
   const status = { textContent: "", className: "" };

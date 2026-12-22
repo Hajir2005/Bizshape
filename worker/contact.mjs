@@ -16,7 +16,7 @@ function visitorKey(ip) {
 
 // The limits match the maxlength attributes in index.html.
 function badField({ name, email, company, service, message }) {
-  const line = (value, max) => value.length <= max && !/[\x00-\x1f\x7f]/.test(value);
+  const line = (value, max) => value.length <= max && !/\p{Cc}/u.test(value);
   if (!name || !line(name, 100)) return "name";
   if (!line(email, 254) || !EMAIL.test(email)) return "email";
   if (!line(company, 200)) return "company";

@@ -601,6 +601,10 @@
     .form-field textarea { resize: vertical; min-height: 120px; }
     .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); }
 
+    .form-status { font-size: 14px; line-height: 1.6; color: var(--accent); }
+    .form-status:not(:empty) { margin-top: 16px; }
+    .form-status.is-error { color: var(--accent-warm); }
+
     .footer { border-top: 1px solid var(--border); padding: 64px 0 40px; margin-top: 80px; position: relative; z-index: 1; }
     .footer-grid { display: grid; gap: 48px; grid-template-columns: 1fr; }
     @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
@@ -1051,21 +1055,21 @@
           </div>
         </div>
 
-        <form class="form-card reveal reveal-delay-1" onsubmit="handleSubmit(event)">
+        <form class="form-card reveal reveal-delay-1" method="post" onsubmit="handleSubmit(event)">
           <div class="form-row two">
             <div class="form-field">
               <label for="name">Your name</label>
-              <input id="name" name="name" type="text" required placeholder="Jane Smith">
+              <input id="name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Jane Smith">
             </div>
             <div class="form-field">
               <label for="email">Email</label>
-              <input id="email" name="email" type="email" required placeholder="jane@company.com.au">
+              <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="jane@company.com.au">
             </div>
           </div>
           <div class="form-row two">
             <div class="form-field">
               <label for="company">Company</label>
-              <input id="company" name="company" type="text" placeholder="Optional">
+              <input id="company" name="company" type="text" maxlength="200" autocomplete="organization" placeholder="Optional">
             </div>
             <div class="form-field">
               <label for="service">What do you need?</label>
@@ -1081,12 +1085,13 @@
           <div class="form-row">
             <div class="form-field">
               <label for="message">Tell us about your project</label>
-              <textarea id="message" name="message" required placeholder="What are you building? What's broken? What's the deadline?"></textarea>
+              <textarea id="message" name="message" required maxlength="5000" placeholder="What are you building? What's broken? What's the deadline?"></textarea>
             </div>
           </div>
           <button class="btn btn-primary" type="submit" style="width: 100%; justify-content: center;">
             Send message <span class="btn-arrow">→</span>
           </button>
+          <p class="form-status" role="status"></p>
         </form>
       </div>
     </div>
@@ -1201,11 +1206,33 @@
       a.addEventListener('click', () => { menu.style.display = 'none'; });
     });
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.innerHTML = "Thanks — we'll be in touch ✓";
-      setTimeout(() => { e.target.reset(); btn.innerHTML = 'Send message <span class="btn-arrow">→</span>'; }, 3500);
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const status = form.querySelector('.form-status');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      const values = () => JSON.stringify(Object.fromEntries(new FormData(form)));
+      const sent = values();
+      let error = "We couldn't confirm that your message was sent. Your text is still here: please try again, or email hello@bizshape.com.";
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: sent,
+          signal: AbortSignal.timeout(20000),
+        });
+        const reply = await res.json();
+        if (res.ok && reply.ok) error = '';
+        else if (res.status < 500 && reply.error) error = reply.error;
+      } catch { /* offline, timed out or not JSON: keep the error above */ }
+      if (!error && values() === sent) form.reset(); // keep anything typed while sending
+      status.className = error ? 'form-status is-error' : 'form-status';
+      status.textContent = error || "Thanks — we'll be in touch ✓";
+      btn.disabled = false;
     }
 
     // ── Matrix-style code rain — scoped to the terminal section ──

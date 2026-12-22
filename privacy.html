@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-AU" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | BizShape</title>
+  <meta name="description" content="What bizshape.com collects through its contact form, live chat and analytics, who handles it, and how to ask us to delete it.">
+  <meta name="theme-color" content="#0A0E1A">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --bg-deep: #05070F;
+      --bg-elev: #121826;
+      --bg-elev-2: #1B2234;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #F5F7FA;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      --accent: #00E5A8;
+      --accent-2: #7C5CFF;
+      --accent-warm: #FF8A3D;
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+      overflow-x: hidden; line-height: 1.5;
+    }
+    ::selection { background: var(--accent); color: var(--bg-deep); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .container { padding: 0 40px; } }
+
+    .bg-texture {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+    }
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-brand-logo { height: 32px; width: auto; display: block; filter: drop-shadow(0 0 20px rgba(0, 229, 168, 0.15)); transition: filter 0.3s var(--ease); }
+    .nav-cta { padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg-deep); font-size: 13px; font-weight: 600; transition: transform 0.2s, background 0.2s; }
+    .nav-cta:hover { transform: translateY(-1px); background: var(--accent); }
+    .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 14px; }
+    .section-label-line { width: 24px; height: 1px; background: var(--accent); }
+    .section-title { font-family: 'Geist', system-ui, sans-serif; font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; }
+
+    .footer { border-top: 1px solid var(--border); padding: 64px 0 40px; margin-top: 80px; position: relative; z-index: 1; }
+    .footer-grid { display: grid; gap: 48px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    .footer h4 { font-size: 11px; color: var(--text); text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; color: var(--text-dim); }
+
+    .topbar { padding: 20px 0; border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+    .policy { max-width: 760px; padding: 64px 0 0; position: relative; z-index: 1; }
+    .policy h2 { font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 48px 0 12px; }
+    .policy p { color: var(--text-muted); font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+    .policy p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+
+<body>
+  <div class="bg-texture"></div>
+
+  <nav class="topbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="assets/img/logo/Bizshape-Logo-nav.png" alt="BizShape" class="nav-brand-logo">
+      </a>
+      <a href="/#contact" class="nav-cta">Start a project</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <main class="policy">
+      <div class="section-label"><span class="section-label-line"></span><span>Last updated 22 December 2026</span></div>
+      <h1 class="section-title">Privacy</h1>
+      <p>This page covers www.bizshape.com: what the site collects, who handles it and how to ask us about it. Questions and requests go to <a href="mailto:hello@bizshape.com">hello@bizshape.com</a>.</p>
+
+      <h2>Contact form and email</h2>
+      <p>The contact form sends us your name, email address and message, and your company and what you need if you fill those in. We use them to answer you. The form does not save them in a database: Cloudflare's email service sends them to our email inbox, where the message stays as an email. If you email us directly, Cloudflare passes that on to our inbox too.</p>
+      <p>To stop spam, Cloudflare uses your IP address to allow each visitor five form requests a minute. Your IP address is not included in the email we receive.</p>
+
+      <h2>Live chat and AI replies</h2>
+      <p>The live chat on this site collects the messages and photos you send, and your country. It may ask for your name and email address, and optionally your phone number, before you start. We use these to answer you and get back to you, and we may send replies to your email address if you have left the site. Once you have started a chat, we can also see whether you have the site open and when you are typing.</p>
+      <p>Photos are kept as you send them, including any location saved in the file, and our team can see it.</p>
+      <p>Your IP address is used to prevent abuse and is not saved with the chat. When you send your first message, Cloudflare Turnstile checks that you are not a bot, using your IP address and technical details of your browser and connection: see Cloudflare's <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
+      <p>Some replies are written by AI and appear under the name "Assistant". They can be wrong, so please check anything important with us. To write a reply, our chat software may send your recent messages and our replies, and the details you gave in the chat, such as your name, email address and phone number, to Claude, an AI model made by Anthropic, a company based in the United States. Photos are not sent to it. Please do not put passwords, card numbers or other sensitive information in the chat.</p>
+      <p>Chats are stored with Cloudflare in its Oceania region. This site's chat team and the admins of our chat workspace can read them and see any details you left. They are alerted to new messages by phone notifications, delivered by Expo and Apple, and sometimes by email. These alerts can include the start of your message, or all of a short one.</p>
+      <p>A chat and its photos are deleted automatically about 90 days after its last message. Your details are deleted with your last chat, about 90 days after the last message of your latest chat. This does not cover copies in alerts, emails already sent, backups or the systems of the AI provider.</p>
+
+      <h2>Cookies, browser storage and analytics</h2>
+      <p>This site sets no cookies of its own and has no advertising. The live chat saves a random ID in your browser's local storage and sends it to our chat server when it loads with a page, so your chat can continue on your next visit. If you start a chat, the ID is stored with it. You can remove it by clearing this site's data in your browser.</p>
+      <p>We use Cloudflare Web Analytics to see how the site is used and how fast it loads. It reports things like the page address, your browser type and loading times. Cloudflare says it uses no cookies or local storage and does not fingerprint visitors.</p>
+
+      <h2>Hosting and outside services</h2>
+      <p>The site is hosted on GitHub Pages and reaches you through Cloudflare, so both receive your IP address. GitHub says it logs visitors' IP addresses for security. Cloudflare's request logs for our contact form and chat can include your IP address and are kept for up to 7 days.</p>
+      <p>The site's fonts come from Google Fonts, and some of its photos come from Unsplash. Your browser fetches them directly, so those companies receive your IP address and browser type.</p>
+
+      <h2>Seeing or deleting your information</h2>
+      <p>Email <a href="mailto:hello@bizshape.com">hello@bizshape.com</a> to ask what we hold about you, or to ask us to correct or delete it. For a chat, tell us roughly when you wrote and the name or email address you left, if any, so we can find it.</p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="nav-brand">
+            <img src="assets/img/logo/Bizshape-Logo-footer.png" alt="BizShape" class="nav-brand-logo" style="height: 36px;">
+          </a>
+          <p style="color: var(--text-muted); font-size: 14px; max-width: 320px; line-height: 1.6; margin-top: 16px;">Modern websites and mobile apps for Australian businesses. Crafted in Melbourne, shipped worldwide.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="/#services">Website upgrades</a>
+            <a href="/#services">New websites</a>
+            <a href="/#services">Mobile apps</a>
+            <a href="/#services">Web apps &amp; SaaS</a>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="/#difference">Why BizShape</a>
+            <a href="/#work">Our work</a>
+            <a href="/#process">Process</a>
+            <a href="/#contact">Contact</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div class="footer-links">
+            <a href="mailto:hello@bizshape.com">hello@bizshape.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; BizShape 2026. All rights reserved.</div>
+        <div>Melbourne · Australia</div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -41,9 +41,17 @@ for (const [fact, pattern] of [
   ["photos keep their saved location", /Photos are kept as you send them, including any location saved in the file/],
   ["who sees the details", /team.{0,40}admins.{0,60}see/],
   ["the 90-day deletion", /90 days after the last message of your latest chat/],
-  ["the copies it does not cover", /does not cover copies in alerts, emails already sent, backups or the systems of the AI provider/],
+  ["the copies it does not cover", /does not cover copies in alerts, emails already sent or backups, or those made for the AI replies/],
+  ["how long our AI server keeps its copy", /saves a copy of each AI conversation, including any details sent with it\. This copy is normally deleted within about 8 days of the last message in that conversation/],
+  ["that deleting a chat leaves that copy", /Asking us to delete a chat does not remove this copy sooner/],
+  ["no period for Anthropic's own copy", /Anthropic, may keep its own copy, and we do not know for how long\./],
 ]) test(`the page states ${fact}`, () => assert.match(text, pattern));
 
 test("the chat section links Cloudflare's Turnstile addendum, as invisible mode requires", () => {
   assert.match(html, /<a href="https:\/\/www\.cloudflare\.com\/turnstile-privacy-policy\/">/);
+});
+
+test("the chat section gives no period but the chat's and our AI server's", () => {
+  const chat = text.slice(text.indexOf("Live chat and AI replies"), text.indexOf("Cookies, browser storage and analytics"));
+  assert.deepEqual([...new Set(chat.match(/\d+ (day|month|year)s?/g))], ["90 days", "8 days"]);
 });
